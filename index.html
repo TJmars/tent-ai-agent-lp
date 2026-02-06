@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TENT AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+
+<style>
+    :root {
+        --bg-dark: #0b1426; /* 画像から抽出したダークネイビー */
+        --text-dark: #1a202c;
+        --text-light: #ffffff;
+        --text-gray: #9ca3af;
+        --accent-gray: #f3f4f6;
+        --btn-dark: #0b1426;
+        --font-main: 'Noto Sans JP', sans-serif;
+    }
+
+    /* 基本リセットとフォント設定 */
+    body {
+        font-family: var(--font-main);
+        line-height: 1.6;
+        color: var(--text-dark);
+        margin: 0;
+        padding: 0;
+    }
+
+    h1, h2, h3, h4, p {
+        margin: 0;
+    }
+
+    /* 共通ユーティリティ */
+    .container {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 0 20px;
+    }
+
+    .section-label {
+        font-size: 0.8rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: #64748b;
+        margin-bottom: 1rem;
+        font-weight: 700;
+    }
+
+    .section-title {
+        font-size: 2.2rem;
+        font-weight: 700;
+        margin-bottom: 3rem;
+        line-height: 1.4;
+    }
+
+    /* ボタン共通 */
+    .btn {
+        display: inline-block;
+        padding: 14px 32px;
+        border-radius: 50px;
+        text-decoration: none;
+        font-weight: 700;
+        font-size: 0.95rem;
+        transition: all 0.3s ease;
+        text-align: center;
+    }
+
+    .btn-primary {
+        background-color: var(--btn-dark);
+        color: #fff;
+        border: 1px solid var(--btn-dark);
+    }
+
+    .btn-outline {
+        background-color: transparent;
+        color: var(--text-dark);
+        border: 1px solid #cbd5e1;
+    }
+    
+    .btn-outline:hover {
+        background-color: #f8fafc;
+    }
+
+    .btn-white {
+        background-color: #fff;
+        color: var(--text-dark);
+        border: 1px solid #fff;
+    }
+
+    .btn-outline-white {
+        background-color: transparent;
+        color: #fff;
+        border: 1px solid #fff;
+    }
+    .btn-outline-white:hover {
+        background-color: rgba(255,255,255,0.1);
+    }
+
+    /* ヘッダーエリア */
+    .header-nav {
+        padding: 20px 0;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    .logo {
+        font-weight: 900;
+        font-size: 1.2rem;
+        letter-spacing: 0.05em;
+    }
+    .nav-link {
+        color: #64748b;
+        text-decoration: none;
+        font-size: 0.9rem;
+    }
+
+    /* ヒーローセクション */
+    .hero {
+        text-align: center;
+        padding: 140px 0 160px;
+        background-color: #fdfdfd;
+    }
+
+    .hero h1 {
+        font-size: 4rem;
+        font-weight: 700;
+        color: var(--bg-dark);
+        margin-bottom: 1.5rem;
+        line-height: 1.3;
+    }
+
+    .hero-highlight {
+        color: #90A5BA;
+    }
+
+    .hero-desc {
+        color: #475569;
+        margin-bottom: 3rem;
+        font-size: 1.25rem;
+    }
+
+    .hero-buttons {
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+    }
+
+    /* Problem セクション (ダーク) */
+    .problem-section {
+        background-color: var(--bg-dark);
+        color: var(--text-light);
+        padding: 80px 0 100px;
+    }
+
+    .problem-section .section-label {
+        color: #94a3b8;
+    }
+
+    .problem-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 30px;
+    }
+
+    .problem-card {
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        border-radius: 8px;
+        padding: 30px;
+        background-color: rgba(255, 255, 255, 0.02);
+    }
+
+    .problem-card h3 {
+        font-size: 1.1rem;
+        margin-bottom: 1.5rem;
+        line-height: 1.5;
+        min-height: 3.3em; /* 高さ揃え */
+    }
+
+    .problem-card p {
+        font-size: 0.9rem;
+        color: #cbd5e1;
+        line-height: 1.8;
+    }
+
+    .problem-icon {
+        width: 40px;
+        height: 40px;
+        margin-bottom: 1.5rem;
+    }
+
+    /* Solution セクション */
+    .solution-section {
+        padding: 100px 0;
+        background-color: #fafafa;
+    }
+
+    .solution-list {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .solution-item {
+        background: #fff;
+        padding: 30px;
+        border-radius: 12px;
+        display: flex;
+        align-items: flex-start;
+        gap: 20px;
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+    }
+
+    .icon-box {
+        background-color: var(--bg-dark);
+        color: #fff;
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        font-size: 1.5rem;
+    }
+
+    .solution-content h3 {
+        font-size: 1.1rem;
+        margin-bottom: 0.5rem;
+        color: var(--bg-dark);
+    }
+
+    .solution-content p {
+        font-size: 0.9rem;
+        color: #475569;
+    }
+
+    /* How It Works セクション */
+    .works-section {
+        padding: 80px 0 120px;
+        background-color: #fff;
+    }
+
+    .works-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 40px;
+    }
+
+    .step-number {
+        font-size: 4rem;
+        font-weight: 700;
+        color: #e2e8f0;
+        line-height: 1;
+        margin-bottom: 1rem;
+    }
+
+    .step-title {
+        font-weight: 700;
+        margin-bottom: 1rem;
+        font-size: 1.1rem;
+    }
+
+    .step-desc {
+        font-size: 0.9rem;
+        color: #64748b;
+    }
+
+    /* CTA フッター */
+    .cta-footer {
+        background-color: var(--bg-dark);
+        color: #fff;
+        text-align: center;
+        padding: 80px 0 40px;
+    }
+
+    .cta-footer h2 {
+        font-size: 2rem;
+        margin-bottom: 1rem;
+    }
+
+    .cta-sub {
+        color: #cbd5e1;
+        font-size: 0.9rem;
+        margin-bottom: 3rem;
+    }
+
+    .footer-bottom {
+        margin-top: 60px;
+        border-top: 1px solid rgba(255,255,255,0.1);
+        padding-top: 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 0.8rem;
+        color: #94a3b8;
+    }
+
+    /* レスポンシブ対応 (SP) */
+    @media (max-width: 768px) {
+        .hero h1 { font-size: 2rem; }
+        .hero-buttons { flex-direction: column; }
+        .problem-grid, .works-grid { grid-template-columns: 1fr; }
+        .section-title { font-size: 1.8rem; }
+        .solution-item { flex-direction: column; }
+    }
+</style>
+</head>
+<body>
+<div class="container">
+    <nav class="header-nav">
+        <div class="logo">TENT AI</div>
+        <a href="#" class="nav-link">お問い合わせ &gt;</a>
+    </nav>
+</div>
+
+<section class="hero">
+    <div class="container">
+        <h1>PM不足を解消し<br><span class="hero-highlight">価値成長を止めない。</span></h1>
+        <p class="hero-desc">
+            PM代行からAI Agentの導入までを一気通貫で。<br>
+            <strong>3ヶ月</strong>で<strong>10倍</strong>の案件を捌くPM組織を構築する。
+        </p>
+        <div class="hero-buttons">
+            <a href="#" class="btn btn-primary">導入相談をする &rarr;</a>
+            <a href="#" class="btn btn-outline">資料をダウンロード</a>
+        </div>
+    </div>
+</section>
+
+<section class="problem-section">
+    <div class="container">
+        <div class="section-label">PROBLEM</div>
+        <h2 class="section-title">PM不足が<br>プロダクトの成長を止めている。</h2>
+        
+        <div class="problem-grid">
+            <div class="problem-card">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" class="problem-icon" viewBox="0 0 16 16"><path d="M10.478 1.647a.5.5 0 1 0-.956-.294l-4 13a.5.5 0 0 0 .956.294l4-13zM4.854 4.146a.5.5 0 0 1 0 .708L1.707 8l3.147 3.146a.5.5 0 0 1-.708.708l-3.5-3.5a.5.5 0 0 1 0-.708l3.5-3.5a.5.5 0 0 1 .708 0zm6.292 0a.5.5 0 0 0 0 .708L14.293 8l-3.147 3.146a.5.5 0 0 0 .708.708l3.5-3.5a.5.5 0 0 0 0-.708l-3.5-3.5a.5.5 0 0 0-.708 0z"/></svg>
+                <h3>AI駆動開発の速度に<br>PMはついていけない</h3>
+                <p>AIコーディングツールの台頭により、開発速度は飛躍的に向上。<br>一方で、企画立案や社内調整、プロジェクトマネジメントは人力任せでリリース速度が上がらない。</p>
+            </div>
+            <div class="problem-card">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" class="problem-icon" viewBox="0 0 16 16"><path d="M7 14s-1 0-1-1 1-4 5-4 5 3 5 4-1 1-1 1H7Zm4-6a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm-5.784 6A2.238 2.238 0 0 1 5 13c0-1.355.68-2.75 1.936-3.72A6.325 6.325 0 0 0 5 9c-4 0-5 3-5 4s1 1 1 1h4.216ZM4.5 8a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z"/></svg>
+                <h3>優秀なPMの獲得は<br>高コスト&高難度</h3>
+                <p>優秀な自社PMの獲得は高難易度で、教育コストも膨大。<br>業務委託やコンサル導入も、長期的なPM不足の解決にはならない。</p>
+            </div>
+            <div class="problem-card">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" class="problem-icon" viewBox="0 0 16 16"><path d="M5 0a.5.5 0 0 1 .5.5V2h1V.5a.5.5 0 0 1 1 0V2h1V.5a.5.5 0 0 1 1 0V2h1V.5a.5.5 0 0 1 1 0V2A2.5 2.5 0 0 1 14 4.5h1.5a.5.5 0 0 1 0 1H14v1h1.5a.5.5 0 0 1 0 1H14v1h1.5a.5.5 0 0 1 0 1H14v1h1.5a.5.5 0 0 1 0 1H14a2.5 2.5 0 0 1-2.5 2.5v1.5a.5.5 0 0 1-1 0V14h-1v1.5a.5.5 0 0 1-1 0V14h-1v1.5a.5.5 0 0 1-1 0V14h-1v1.5a.5.5 0 0 1-1 0V14A2.5 2.5 0 0 1 2 11.5H.5a.5.5 0 0 1 0-1H2v-1H.5a.5.5 0 0 1 0-1H2v-1H.5a.5.5 0 0 1 0-1H2v-1H.5a.5.5 0 0 1 0-1H2A2.5 2.5 0 0 1 4.5 2V.5A.5.5 0 0 1 5 0zm-.5 3A1.5 1.5 0 0 0 3 4.5v7A1.5 1.5 0 0 0 4.5 13h7a1.5 1.5 0 0 0 1.5-1.5v-7A1.5 1.5 0 0 0 11.5 3h-7zM5 6.5A1.5 1.5 0 0 1 6.5 5h3A1.5 1.5 0 0 1 11 6.5v3A1.5 1.5 0 0 1 9.5 11h-3A1.5 1.5 0 0 1 5 9.5v-3z"/></svg>
+                <h3>汎用AIでは解決しない</h3>
+                <p>社内ナレッジを使いながらの立案、社内ルールや目標に沿ってのプロダクトマネジメント。<br>これらを理解できないAIでは上流工程であるPMの仕事はできない。</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="solution-section">
+    <div class="container">
+        <div class="section-label">SOLUTION</div>
+        <h2 class="section-title">PM機能を、丸ごと構築する。</h2>
+        <p style="margin-bottom: 40px; color: #64748b;">
+            正社員代替からAI機能搭載、AI PM導入まで。<br>
+            成長責任を負って事業を急伸させる唯一のモデル。
+        </p>
+
+        <div class="solution-list">
+            <div class="solution-item">
+                <div class="icon-box"><svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="currentColor" viewBox="0 0 16 16"><path d="M7 14s-1 0-1-1 1-4 5-4 5 3 5 4-1 1-1 1H7Zm4-6a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm-5.784 6A2.238 2.238 0 0 1 5 13c0-1.355.68-2.75 1.936-3.72A6.325 6.325 0 0 0 5 9c-4 0-5 3-5 4s1 1 1 1h4.216ZM4.5 8a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z"/></svg></div> <div class="solution-content">
+                    <h3>優秀なPMによる即戦力化</h3>
+                    <p>要件定義、進行管理、実装調整。まずは人が入り、現場の課題を解消。</p>
+                </div>
+            </div>
+            <div class="solution-item">
+                <div class="icon-box"><svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="currentColor" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M6 3.5A1.5 1.5 0 0 1 7.5 2h1A1.5 1.5 0 0 1 10 3.5v1A1.5 1.5 0 0 1 8.5 6v1H14a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-1 0V8h-5v.5a.5.5 0 0 1-1 0V8h-5v.5a.5.5 0 0 1-1 0v-1A.5.5 0 0 1 2 7h5.5V6A1.5 1.5 0 0 1 6 4.5v-1zM8.5 5a.5.5 0 0 0 .5-.5v-1a.5.5 0 0 0-.5-.5h-1a.5.5 0 0 0-.5.5v1a.5.5 0 0 0 .5.5h1zM0 11.5A1.5 1.5 0 0 1 1.5 10h1A1.5 1.5 0 0 1 4 11.5v1A1.5 1.5 0 0 1 2.5 14h-1A1.5 1.5 0 0 1 0 12.5v-1zm1.5-.5a.5.5 0 0 0-.5.5v1a.5.5 0 0 0 .5.5h1a.5.5 0 0 0 .5-.5v-1a.5.5 0 0 0-.5-.5h-1zm4.5.5A1.5 1.5 0 0 1 7.5 10h1a1.5 1.5 0 0 1 1.5 1.5v1A1.5 1.5 0 0 1 8.5 14h-1A1.5 1.5 0 0 1 6 12.5v-1zm1.5-.5a.5.5 0 0 0-.5.5v1a.5.5 0 0 0 .5.5h1a.5.5 0 0 0 .5-.5v-1a.5.5 0 0 0-.5-.5h-1zm4.5.5a1.5 1.5 0 0 1 1.5-1.5h1a1.5 1.5 0 0 1 1.5 1.5v1a1.5 1.5 0 0 1-1.5 1.5h-1a1.5 1.5 0 0 1-1.5-1.5v-1zm1.5-.5a.5.5 0 0 0-.5.5v1a.5.5 0 0 0 .5.5h1a.5.5 0 0 0 .5-.5v-1a.5.5 0 0 0-.5-.5h-1z"/></svg></div> <div class="solution-content">
+                    <h3>専任攻勢と持続可能な開発組織・暗黙知の形式化・構造化</h3>
+                    <p>現場で使われている用語定義、判断基準、開発の意図などを整理・体系化。人に依存していたPM業務を、持続可能な形へとドキュメント化する。</p>
+                </div>
+            </div>
+            <div class="solution-item">
+                <div class="icon-box"><svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="currentColor" viewBox="0 0 16 16"><path d="M5 0a.5.5 0 0 1 .5.5V2h1V.5a.5.5 0 0 1 1 0V2h1V.5a.5.5 0 0 1 1 0V2h1V.5a.5.5 0 0 1 1 0V2A2.5 2.5 0 0 1 14 4.5h1.5a.5.5 0 0 1 0 1H14v1h1.5a.5.5 0 0 1 0 1H14v1h1.5a.5.5 0 0 1 0 1H14v1h1.5a.5.5 0 0 1 0 1H14a2.5 2.5 0 0 1-2.5 2.5v1.5a.5.5 0 0 1-1 0V14h-1v1.5a.5.5 0 0 1-1 0V14h-1v1.5a.5.5 0 0 1-1 0V14h-1v1.5a.5.5 0 0 1-1 0V14A2.5 2.5 0 0 1 2 11.5H.5a.5.5 0 0 1 0-1H2v-1H.5a.5.5 0 0 1 0-1H2v-1H.5a.5.5 0 0 1 0-1H2v-1H.5a.5.5 0 0 1 0-1H2A2.5 2.5 0 0 1 4.5 2V.5A.5.5 0 0 1 5 0zm-.5 3A1.5 1.5 0 0 0 3 4.5v7A1.5 1.5 0 0 0 4.5 13h7a1.5 1.5 0 0 0 1.5-1.5v-7A1.5 1.5 0 0 0 11.5 3h-7zM5 6.5A1.5 1.5 0 0 1 6.5 5h3A1.5 1.5 0 0 1 11 6.5v3A1.5 1.5 0 0 1 9.5 11h-3A1.5 1.5 0 0 1 5 9.5v-3z"/></svg></div> <div class="solution-content">
+                    <h3>AI PMエージェントの導入・定着</h3>
+                    <p>専用最適化されたAI PMを導入。人のオペレーション、判断業務を機械へ移行。</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="works-section">
+    <div class="container">
+        <div class="section-label">HOW IT WORKS</div>
+        <h2 class="section-title">3フェーズで、PM機能を構築。</h2>
+        
+        <div class="works-grid">
+            <div class="step">
+                <div class="step-number">01</div>
+                <div class="step-title">現場でプロジェクト実行</div>
+                <p class="step-desc">まずは、経験豊富な弊社PMが現場で実際にPM業務を実行。進めるべきプロジェクトを最速で動かします。</p>
+            </div>
+            <div class="step">
+                <div class="step-number">02</div>
+                <div class="step-title">TENT AI導入体制の整備</div>
+                <p class="step-desc">貴社のプロジェクトを進めつつ、社内ナレッジやプロジェクト推進のルールについて整理、
+                    TENT AIが貴社で稼働できるようにカスタマイズします。
+                </p>
+            </div>
+            <div class="step">
+                <div class="step-number">03</div>
+                <div class="step-title">TENT AIの導入</div>
+                <p class="step-desc">弊社PMがアサインされたプロジェクトが終了するころには、TENT AIのカスタマイズが完了。
+                    即座に貴社で稼働できる状態でソリューションをお渡しします。</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="cta-footer">
+    <div class="container">
+        <h2>PM採用・外注の前に、<br>別の選択肢を検討しませんか。</h2>
+        <p class="cta-sub">
+            まずは現状の課題をヒアリング。<br>
+            弊社に最適なPM体制と構築プランをご提案します。
+        </p>
+        <div class="hero-buttons">
+            <a href="#" class="btn btn-white">導入相談をする &rarr;</a>
+            <a href="#" class="btn btn-outline-white">資料をダウンロード</a>
+        </div>
+
+        <div class="footer-bottom">
+            <div class="logo">TENT AI</div>
+            <div>© 2024 TENT AI Inc. All rights reserved.</div>
+        </div>
+    </div>
+</section>
+
+</body>
+</html>
